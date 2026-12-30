@@ -16,7 +16,7 @@ v=read('ACARO_v4_exploratory/summary.csv'); t=read('supplementary_v5/test_compar
 print(v.groupby(['ratio','seed','lags']).apply(lambda x:x.sort_values('loss_total').iloc[0][['model','loss_total']]).to_string());print(s.dimension.unique());print(e[e.model=='ACARO_v3'].to_string(index=False))
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'figure.dpi':150})
 def save(name):
- plt.tight_layout();plt.savefig(out+'/'+name+'.png',dpi=300,bbox_inches='tight');plt.savefig(out+'/'+name+'.svg',bbox_inches='tight');plt.close()
+ plt.tight_layout();plt.savefig(out+'/'+name+'.png',dpi=300,bbox_inches='tight');plt.rcParams['svg.hashsalt']='ACARO';plt.savefig(out+'/'+name+'.svg',bbox_inches='tight',metadata={'Date': None});plt.close()
 labels={'Static_100':'Static 100%','QB_direct':'QB direct','QB_prag':'QB band','Arbori_fara_corectie':'Trees','ACARO_v3':'ACARO','Persistence':'Persistence','Rolling_quantile':'Rolling quantile','Rolling_max':'Rolling max'}
 q=t.sort_values('loss_total');plt.figure(figsize=(7,4));plt.barh([labels[x] for x in q.model],q.loss_total);plt.gca().invert_yaxis();plt.xlabel('Mean total penalty');save('11_all_policies')
 plt.figure(figsize=(7,4));q=t[t.model!='Static_100'];plt.scatter(q.deficit_pct,q.loss_total,s=40+q.change_pct*5); 
@@ -29,12 +29,12 @@ plt.figure(figsize=(8,3));im=plt.imshow(mat,aspect='auto',cmap='viridis');plt.xt
 p['mean']=p.loss_sum/p.n; m=p.pivot(index='vm',columns='model',values='mean');plt.figure(figsize=(7,4));
 for col in ['QB_direct','QB_prag','Arbori_fara_corectie','Rolling_quantile']:
  x=np.sort(m.ACARO_v3-m[col]);plt.plot(x,np.arange(1,len(x)+1)/len(x),label=labels[col])
-plt.axvline(0,linestyle='--',color='gray');plt.xlabel('Per-VM mean loss difference (ACARO − comparator)');plt.ylabel('Empirical cumulative probability');plt.legend(fontsize=8);save('14_vm_ecdf')
+plt.axvline(0,linestyle='--',color='gray');plt.xlabel('Per-VM mean loss difference (ACARO âˆ’ comparator)');plt.ylabel('Empirical cumulative probability');plt.legend(fontsize=8);save('14_vm_ecdf')
 for dim in s.dimension.unique():
  q=s[(s.dimension==dim)&(s.model.isin(['ACARO_v3','QB_prag','Arbori_fara_corectie','Rolling_quantile']))];plt.figure(figsize=(7,4));
  for name,g in q.groupby('model'):
   g=g.sort_values('lower');plt.plot(range(len(g)),g.loss_total,marker='o',label=labels[name]);
- plt.xticks(range(len(g)),[f'{a:g}–{b:g}' for a,b in zip(g.lower,g.upper)]);plt.xlabel(dim);plt.ylabel('Mean total penalty');plt.legend(fontsize=8);save('15_'+dim)
+ plt.xticks(range(len(g)),[f'{a:g}â€“{b:g}' for a,b in zip(g.lower,g.upper)]);plt.xlabel(dim);plt.ylabel('Mean total penalty');plt.legend(fontsize=8);save('15_'+dim)
 q=e[e.model=='ACARO_v3'].pivot(index='assumed_USD_per_change',columns='assumed_full_capacity_USD_per_hour',values='hypothetical_reduction_pct');plt.figure(figsize=(6,3));im=plt.imshow(q,aspect='auto',cmap='viridis');plt.xticks(range(len(q.columns)),q.columns);plt.yticks(range(len(q.index)),q.index);plt.xlabel('Assumed USD per full-capacity hour');plt.ylabel('Assumed USD per change');plt.colorbar(im,label='Hypothetical reduction (%)');
 for i in range(len(q.index)):
  for j in range(len(q.columns)):plt.text(j,i,f'{q.iloc[i,j]:.1f}%',ha='center',va='center',color='white' if q.iloc[i,j]<q.values.mean() else 'black')
@@ -66,9 +66,10 @@ for k,g in load('vm_examples').groupby('vm'):
     plt.figure(figsize=(11,4)); h=g[g.model=='ACARO']; plt.plot(h.seconds/3600,h.demand,label='Observed peak',alpha=.7)
     for label,j in g.groupby('model'): plt.step(j.seconds/3600,j.capacity,where='post',label=label,alpha=.8)
     plt.xlabel('Trace hour'); plt.ylabel('CPU (%)'); plt.legend(); save('vm_'+str(k))
-df=load('adaptive_correction_daily'); plt.figure(figsize=(8,4)); plt.plot(df.day,df['mean'],label='Mean'); plt.fill_between(df.day.to_numpy(),df.p05.to_numpy(),df.p95.to_numpy(),alpha=.2,label='5th–95th percentiles'); plt.xlabel('Trace day'); plt.ylabel('Selected-action EWMA residual'); plt.legend(); save('adaptive_correction'); z.close()
+df=load('adaptive_correction_daily'); plt.figure(figsize=(8,4)); plt.plot(df.day,df['mean'],label='Mean'); plt.fill_between(df.day.to_numpy(),df.p05.to_numpy(),df.p95.to_numpy(),alpha=.2,label='5thâ€“95th percentiles'); plt.xlabel('Trace day'); plt.ylabel('Selected-action EWMA residual'); plt.legend(); save('adaptive_correction'); z.close()
 z,load=archive_reader('ACARO_v7_results.zip','economic_v7'); d=load('economic_scenarios'); q=d[(d.hold_minutes==60)&(d.assumed_fee_eur==.1)]
 for col in ['total_eur','savings_pct','deficit_pct']:
     fig,ax=plt.subplots(figsize=(10,5)); ax.bar(q.model,q[col]); ax.set_ylabel(col); ax.tick_params(axis='x',rotation=35); save(col)
 z.close()
 print('Figures saved to:',out)
+
