@@ -1,0 +1,13 @@
+sku,vcpus,ram_gb,eur_hour,meter_id,product,effective
+Standard_D2s_v5,2,8,0.1048,0561adcb-1c48-542e-9e0c-10dea22fc392,Virtual Machines Dsv5 Series,2021-11-01T00:00:00Z
+Standard_D4s_v5,4,16,0.2097,1ab41620-5ffa-51b3-ac16-6416f9f747a9,Virtual Machines Dsv5 Series,2021-11-01T00:00:00Z
+Standard_D8s_v5,8,32,0.4193,695fe110-a2c2-57c2-85f1-6c74bdc9e971,Virtual Machines Dsv5 Series,2021-11-01T00:00:00Z
+Standard_D16s_v5,16,64,0.8386,39605047-4e21-53d3-bed5-e5ce5f8dcce2,Virtual Machines Dsv5 Series,2021-11-01T00:00:00Z
+Standard_E2s_v5,2,16,0.1386,31e3d22c-bb5b-5ab7-a1df-dc4e370ea564,Virtual Machines Esv5 Series,2021-11-01T00:00:00Z
+Standard_E4s_v5,4,32,0.2771,c730c3a8-0223-5775-ae3a-ad417e15cd0a,Virtual Machines Esv5 Series,2021-11-01T00:00:00Z
+Standard_E8s_v5,8,64,0.5542,fa5034f6-f6fd-515a-84f3-904d5f3ae97f,Virtual Machines Esv5 Series,2021-11-01T00:00:00Z
+Standard_E16s_v5,16,128,1.1084,7c69e57e-77c3-54b9-8797-3788408b4e12,Virtual Machines Esv5 Series,2021-11-01T00:00:00Z
+Standard_F2s_v2,2,4,0.0884,54e1847b-fbed-4ef8-90e1-67c6ee344978,Virtual Machines FSv2 Series,2025-10-01T00:00:00Z
+Standard_F4s_v2,4,8,0.1768,eab82944-9018-49ea-b57f-51e8f1d68719,Virtual Machines FSv2 Series,2025-10-01T00:00:00Z
+Standard_F8s_v2,8,16,0.3537,86563e2c-da39-440f-8e8c-a1c94711b118,Virtual Machines FSv2 Series,2025-10-01T00:00:00Z
+Standard_F16s_v2,16,32,0.7074,4b42ea69-c2df-407b-bac2-574b11ff122d,Virtual Machines FSv2 Series,2025-10-01T00:00:00Z

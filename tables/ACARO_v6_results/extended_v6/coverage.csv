@@ -1,0 +1,5 @@
+split,rows,vms,gaps,missing_intervals
+pilot_01,277317,1000,18,60
+train_02_14,3282267,949,754,5190
+validare_15_21,1605548,828,203,6094
+test_22_30,1918132,770,210,1665
