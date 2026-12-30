@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use it in research."
+title: "ACARO: Adaptive Cost-Aware Resource Optimization"
+type: software
+authors:
+  - family-names: Gerea
+    given-names: Floriana
+  - family-names: Cristescu
+    given-names: Marian Pompiliu

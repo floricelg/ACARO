@@ -1,0 +1,48 @@
+{
+  "band": 5.0,
+  "weight": 0.25,
+  "train": "days 2-14",
+  "validation": "days 15-21",
+  "test": "days 22-30",
+  "trees": {
+    "n_estimators": 32,
+    "max_depth": 13,
+    "min_samples_leaf": 40,
+    "max_features": 0.8,
+    "n_jobs": 2,
+    "random_state": 13
+  },
+  "qb": {
+    "loss": "quantile",
+    "quantile": 0.8333333333333334,
+    "max_iter": 100,
+    "early_stopping": false,
+    "random_state": 13
+  },
+  "ratio": 5.0,
+  "switch": 5.0,
+  "alpha": 0.15384615384615385,
+  "grid": [
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0,
+    45.0,
+    50.0,
+    55.0,
+    60.0,
+    65.0,
+    70.0,
+    75.0,
+    80.0,
+    85.0,
+    90.0,
+    95.0,
+    100.0
+  ],
+  "note": "Simulated penalty; no monetary or SLA claims. History resets at split boundaries."
+}
