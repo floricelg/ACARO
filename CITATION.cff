@@ -1,4 +1,4 @@
-cff-version: 1.2.0
+﻿cff-version: 1.2.0
 message: "Please cite this software if you use it in research."
 title: "ACARO: Adaptive Cost-Aware Resource Optimization"
 type: software
@@ -7,3 +7,11 @@ authors:
     given-names: Floriana
   - family-names: Cristescu
     given-names: Marian Pompiliu
+repository-code: "https://github.com/floricelg/ACARO"
+keywords:
+  - cloud computing
+  - machine learning
+  - resource optimization
+  - cost optimization
+  - asymmetric penalties
+  - reproducible research

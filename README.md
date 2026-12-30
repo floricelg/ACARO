@@ -1,20 +1,75 @@
-# ACARO — Adaptive Cost-Aware Resource Optimization
+﻿# ACARO - Adaptive Cost-Aware Resource Optimization
 
-Research code accompanying the manuscript by Floriana Gerea and Marian Pompiliu Cristescu (author approval pending). This is a pre-release review package, not an accepted publication.
+Research software accompanying the manuscript by Floriana Gerea and Marian Pompiliu Cristescu.
 
-## Reproduction (PowerShell)
+ACARO investigates adaptive cloud resource allocation under asymmetric penalties, combining machine learning, causal residual correction and switching-aware decision-making.
 
-Original reported environment: Python 3.14.5; dependency versions in `requirements.txt`. Availability of those exact versions on a fresh machine has not been independently checked.
+## Repository structure
+
+| Path | Description |
+|---|---|
+| scripts/ | Azure dataset processing utilities |
+| results/ | Archived experimental results |
+| figures/ | Publication-oriented PNG and SVG figures |
+| tables/ | Experimental CSV tables and manifest |
+| tests/ | Unit tests |
+| docs/ | Methodological limitations |
+| generate_figures.py | Figure generation |
+| generate_tables.py | Table generation |
+| generate_all.py | Combined reproduction entry point |
+| requirements.txt | Pinned Python dependencies |
+| CITATION.cff | Software citation metadata |
+| SHA256SUMS.txt | File integrity manifest |
+
+## Quick reproduction
+
+The archived experimental results allow figures and tables to be regenerated without downloading the original Azure traces or retraining the models.
+
+Tested environment: Windows, Python 3.14.5.
 
 ```powershell
+git clone https://github.com/floricelg/ACARO.git
+cd ACARO
 py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe generate_all.py
+```
+
+Expected outputs:
+
+- 21 PNG figures
+- 21 SVG figures
+- 57 CSV tables and one CSV manifest
+
+## Reproducibility verification
+
+A separate GitHub clone and a newly created Python virtual environment were used to verify the archived-result reproduction workflow.
+
+All four unit tests passed, and pip reported no broken requirements.
+
+Regenerated tracked CSV and PNG files showed no differences from the repository versions.
+
+SVG export was subsequently configured to remove variable timestamps and use stable internal identifiers. All 21 SVG files produced identical SHA-256 hashes across two consecutive runs in the development environment.
+
+These checks validate archived-result reproduction in the tested environment. They do not establish platform-independent byte-level reproducibility or independent end-to-end model retraining.
+
+## Full experimental pipeline
+
+The original experiments use the Microsoft Azure Public Dataset V1.
+
+Dataset source:
+https://github.com/Azure/AzurePublicDataset/blob/master/AzurePublicDatasetV1.md
+
+Data preparation downloads 125 compressed fragments and requires substantial disk space and network traffic.
+
+```powershell
 .\.venv\Scripts\python.exe prepare_30days_v2.py --download
 .\.venv\Scripts\python.exe acaro_v3.py
 ```
 
-The preparation downloads 125 compressed fragments (substantial disk space and network traffic). Source: https://github.com/Azure/AzurePublicDataset/blob/master/AzurePublicDatasetV1.md. Raw traces and trained model are not redistributed. After training, replace `RUN_DIRECTORY` with the printed run path:
+Replace RUN_DIRECTORY with the actual run directory printed by the training script.
 
 ```powershell
 .\.venv\Scripts\python.exe acaro_v3.py --final RUN_DIRECTORY
@@ -25,8 +80,47 @@ The preparation downloads 125 compressed fragments (substantial disk space and n
 .\.venv\Scripts\python.exe acaro_v7_economic.py RUN_DIRECTORY
 ```
 
-Run v5 before v7. v7 retrieves current retail prices; it does not automatically reuse the archived snapshot. Archived original outputs are under `results/`. See `docs/limitations.md`. The release uses English directory and file names. Generated datasets and run outputs are stored in `run_outputs/`. Historical result labels `QB_prag` (thresholded quantile boosting) and `Arbori_fara_corectie` (trees without correction) are retained for traceability. Some original source comments and diagnostic messages remain in Romanian.
+Run v5 before v7.
 
-## Release status
+Generated datasets and run outputs are stored in run_outputs/.
 
-No DOI or license is assigned yet. Do not make public until both authors and any relevant rights holders approve the release and the redistribution terms for the archived results and price snapshot are checked. The full pipeline has not been independently rerun. Unit tests cover only small synthetic examples.
+Raw Azure traces and trained models are not redistributed.
+
+The full experimental pipeline has not been independently rerun from this public repository.
+
+## Economic evaluation
+
+The repository includes hypothetical proportional-capacity cost scenarios and a separate evaluation based on Azure retail prices and discrete VM configurations.
+
+These are simulated economic estimates, not measured production savings or actual Azure invoices.
+
+The v7 script retrieves current retail prices. It does not automatically reuse the archived price snapshot. Consequently, rerunning the economic evaluation at a later date may produce different monetary estimates.
+
+## Historical result labels
+
+The following original labels are retained for traceability:
+
+- QB_prag: thresholded quantile boosting.
+- Arbori_fara_corectie: trees without adaptive correction.
+
+Some original source comments and diagnostic messages remain in Romanian.
+
+## Limitations
+
+See docs/limitations.md.
+
+Unit tests cover small synthetic examples. Archived-result reproduction does not replace independent validation of the complete experimental pipeline.
+
+## Citation
+
+Please use CITATION.cff or the GitHub "Cite this repository" option when referencing the software.
+
+## Release status and licensing
+
+This repository is a public pre-release research package.
+
+The associated manuscript is not yet an accepted publication.
+
+No software DOI or license has been assigned.
+
+Final archival release and licensing remain subject to author approval, applicable rights-holder approval and verification of third-party redistribution terms.
