@@ -14,7 +14,8 @@ ACARO investigates adaptive cloud resource allocation under asymmetric penalties
 | tables/ | Experimental CSV tables and manifest |
 | tests/ | Unit tests |
 | docs/ | Methodological limitations |
-| generate_figures.py | Figure generation |
+| generate_primary_figures.py | Primary figure generation |
+| generate_figures.py | Supplementary figure generation |
 | generate_tables.py | Table generation |
 | generate_all.py | Combined reproduction entry point |
 | requirements.txt | Pinned Python dependencies |
@@ -39,8 +40,8 @@ py -3.14 -m venv .venv
 
 Expected outputs:
 
-- 21 PNG figures
-- 21 SVG figures
+- 31 PNG figures
+- 31 SVG figures
 - 57 CSV tables and one CSV manifest
 
 ## Reproducibility verification
@@ -124,3 +125,4 @@ The associated manuscript is not yet an accepted publication.
 No software DOI or license has been assigned.
 
 Final archival release and licensing remain subject to author approval, applicable rights-holder approval and verification of third-party redistribution terms.
+
